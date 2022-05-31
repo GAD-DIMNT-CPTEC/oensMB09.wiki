@@ -28,7 +28,7 @@ O algorítmo* empregado para a perturbação, consiste em:
 
 * _n_ pequenas perturbações randômicas (atualmente _n_ = 7) são adicionadas aos campos de temperatura e componente horizontal do vento da análise controle (não perturbada - o SPCON do global utiliza como análise controle uma análise determinística do NCEP, válida para as 00 e 12Z). Estas perturbações obedecem a uma distribuição Gaussiana com média zero e desvio-padrão comparável ao erro carcacterístico da previsão de 3 horas (eg., 3m/s para o campo de vento; 0,6K para o campo de temperatura do ar);
 * As análises perturbadas resultantes e a controle são utilizadas para integrar o modelo por 36 horas, com resultados salvos a cada 3 horas;
-# _n_ séries temporais resultantes das diferenças entre os campos de previsão controle e perturbado são construídas subtraindo-se a previsão controle das previsões perturbadas a cada 3 horas;
+* _n_ séries temporais resultantes das diferenças entre os campos de previsão controle e perturbado são construídas subtraindo-se a previsão controle das previsões perturbadas a cada 3 horas;
 * A análise de Funções Ortogonais Empíricas (EOF) é aplicada em cada uma das séries de diferenças sobre a região tropical, de forma a determinar os autovetores com os coeficientes que crescem mais rápido com o tempo. Estes autovetores são considerados como as perturbações ótimas;
 * As perturbações EOF são reescaladas de forma a possuírem o desvio-padrão com a mesma ordem de magnitude das perturbações iniciais;
 * As perturbações reescaladas são então somadas (prefixo P) e subtraídas (prefixo N) da análise controle e então obtém-se um conjunto de 2_n_ condições iniciais perturbadas.
