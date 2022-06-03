@@ -63,7 +63,8 @@ Figura 3 - Duas PDFs.
 
 O CRPS é a medida da discrepância quadrática (uma distância) entre duas CDFs (resolução de um conjunto de previsões numéricas). Para o caso de um conjunto de previsões, o CRPS equivale à Raiz do Erro Quadrático Médio (*Root Mean Square Error* - RMSE) entre a CDF prevista (i.e., do conjunto de previsões) e a CDF de referência (idealmente, das observações), sendo portanto, uma medida de acurácia (ou incerteza) de um conjunto de previsões. Devido ao fato de que o CRPS é calculado em termos das CDFs das distribuições de probabilidades do conjunto de previsões e das observações, a característica determinística das observações e probabilística do conjunto de previsões é abstraído e, nesse sentido, o CRPS é uma generalização do Erro Médio Absoluto (*Mean Absolute Error* - MAE). 
 
-![f2]
+$$ CRPS = \frac{1}{M} \sum_{i=1}^{M} \int_{-\infty}^{+\infty}{\big[P_{i}(x) - H(x-x^{o}_{i})\big]^{2}dx} $$
+
 
 onde,
 
