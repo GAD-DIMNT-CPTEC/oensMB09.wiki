@@ -14,10 +14,10 @@ Muitos são os termos que utilizamos para nos referirmos a determinados atributo
 
 <table>
   <tr>
-    <td>a)<img src="./preciso_acurado_1.png" width="250"></td>
-    <td>b)<img src="./preciso_acurado_2.png" width="250"></td>
-    <td>c)<img src="./preciso_acurado_3.png" width="250"></td>
-    <td>d)<img src="./preciso_acurado_4.png" width="250"></td>
+    <td>a)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/preciso_acurado_1.png" width="250"></td>
+    <td>b)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/preciso_acurado_2.png" width="250"></td>
+    <td>c)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/preciso_acurado_3.png" width="250"></td>
+    <td>d)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/preciso_acurado_4.png" width="250"></td>
   </tr>
 </table>
 
@@ -31,7 +31,7 @@ Pode-se entender também a exatidão como uma medida a ser verificada quando é 
 
 <table>
   <tr>
-    <td><img src="./exatidao.png" width="500"></td>
+    <td><img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/exatidao.png" width="500"></td>
   </tr>
 </table>
 
@@ -53,9 +53,9 @@ Considere as Funções Densidade de Probabilidade (*Probability Density Function
 
 <table>
   <tr>
-    <td>a)<img src="./freq_prev_1.png" width="500"></td>
-    <td>b)<img src="./freq_prev_2.png" width="500"></td>
-    <td>c)<img src="./freq_prev_3.png" width="500"></td>
+    <td>a)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/freq_prev_1.png" width="500"></td>
+    <td>b)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/freq_prev_2.png" width="500"></td>
+    <td>c)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/freq_prev_3.png" width="500"></td>
   </tr>
 </table>
 
@@ -74,7 +74,7 @@ onde,
 
 <table>
   <tr>
-    <td><img src="./crps_py.png" width="500"></td>
+    <td><img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/crps_py.png" width="500"></td>
   </tr>
 </table>
 
@@ -114,8 +114,8 @@ Para o cálculo do CRPS para o oensMB09, considerando o período de uma estaçã
 
 <table>
   <tr>
-    <td>a)<img src="./crpss.png" width="500"></td>
-    <td>b)<img src="./crpss_2.png" width="500"></td>
+    <td>a)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/crpss.png" width="500"></td>
+    <td>b)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/crpss_2.png" width="500"></td>
   </tr>
 </table>
 
@@ -135,12 +135,12 @@ Cada intervalo do RH representa uma categoria (de tamanho $n+1$) em que cada mem
 
 <table>
   <tr>
-    <td>a)<img src="./rh1.png" width="500"></td>
-    <td>b)<img src="./rh5.png" width="500"></td>
+    <td>a)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh1.png" width="500"></td>
+    <td>b)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh5.png" width="500"></td>
   </tr>
   <tr>
-    <td>c)<img src="./rh10.png" width="500"></td>
-    <td>d)<img src="./rh15.png" width="500"></td>
+    <td>c)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh10.png" width="500"></td>
+    <td>d)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh15.png" width="500"></td>
   </tr>
 </table>
 
@@ -150,14 +150,14 @@ Na Figura 7, são apresentados RHs calculados a partir dos conjuntos de previsõ
 
 <table>
   <tr>
-    <td>a)<img src="./rh_bp_1.png" width="500"></td>
-    <td>b)<img src="./rh_bp_2.png" width="500"></td>
-    <td>c)<img src="./rh_bp_3.png" width="500"></td>
+    <td>a)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh_bp_1.png" width="500"></td>
+    <td>b)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh_bp_2.png" width="500"></td>
+    <td>c)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh_bp_3.png" width="500"></td>
   </tr>
   <tr>
-    <td>d)<img src="./rh_bp_4.png" width="500"></td>
-    <td>e)<img src="./rh_bp_5.png" width="500"></td>
-    <td>f)<img src="./rh_bp_6.png" width="500"></td>
+    <td>d)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh_bp_4.png" width="500"></td>
+    <td>e)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh_bp_5.png" width="500"></td>
+    <td>f)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rh_bp_6.png" width="500"></td>
   </tr>
 </table>
 
@@ -187,8 +187,8 @@ Por meio SCANPLOT, pode-se plotar as tabelas com as estatísticas do SCANTEC em 
 
 <table>
   <tr>
-    <td>a)<img src="./scorecard_output_6_0.png" width="500"></td>
-    <td>b)<img src="./scorecard_output_4_0.png" width="500"></td>
+    <td>a)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/scorecard_output_6_0.png" width="500"></td>
+    <td>b)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/scorecard_output_4_0.png" width="500"></td>
   </tr>
 </table>
 
@@ -202,8 +202,8 @@ Outra medida importante sobre a verificação de um conjunto de previsões, é a
 
 <table>
   <tr>
-    <td>a)<img src="./rmse_spread_lweight_false.png" width="500"></td>
-    <td>b)<img src="./rmse_spread_lweight_true.png" width="500"></td>
+    <td>a)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rmse_spread_lweight_false.png" width="500"></td>
+    <td>b)<img src="https://github.com/GAD-DIMNT-CPTEC/imagens/raw/main/rmse_spread_lweight_true.png" width="500"></td>
   </tr>
 </table>
 
