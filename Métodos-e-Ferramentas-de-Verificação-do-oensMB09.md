@@ -67,10 +67,10 @@ O CRPS é a medida da discrepância quadrática (uma distância) entre duas CDFs
 
 onde,
 
-* ![f3] é a CFD predita (i.e., do conjunto de previsões) para $i$-ésimo membro;
-* $H$ é a função Heaviside (função degrau, i.e., 0 ou 1 em diferentes partes do domínio);
-* $x^{o}_{i}$ é o valor observado relativo ao $i$-ésimo membro.
-* $M$ é o tamanho do conjunto.
+* ![f3] é a CFD predita (i.e., do conjunto de previsões) para ![f4]-ésimo membro;
+* ![f5] é a função Heaviside (função degrau, i.e., 0 ou 1 em diferentes partes do domínio);
+* ![f6] é o valor observado relativo ao ![f4]-ésimo membro.
+* ![f7] é o tamanho do conjunto.
 
 <table>
   <tr>
@@ -80,9 +80,9 @@ onde,
 
 Figura 4 - Interpretação do CRPS.
 
-Pela definição, é importante observar que, se todas as previsões dentro um conjunto forem iguais, i.e., um caso determinístico em que $P_{i}(x) = H\big(x-x^{f}_{j}\big)$, o CRPS equivale ao cálculo do MAE:
+Pela definição, é importante observar que, se todas as previsões dentro um conjunto forem iguais, i.e., um caso determinístico em que ![f8], o CRPS equivale ao cálculo do MAE:
 
-$$ MAE = \frac{1}{M} \sum_{i=1}^{M}{(x-x^{o}_{i})} $$
+![f9]
 
 Em termos do valor do CRPS, quanto mais próximo de zero, mais próximo o conjunto de previsões verificado está da referência (basta lembrar que o CRPS mede a discrepância quadrática entre duas CDFs).
 
@@ -109,7 +109,8 @@ Para o cálculo do CRPS para o oensMB09, considerando o período de uma estaçã
 
 	Neste exemplo, o primeiro valor representa o CRPS calculado da previsão em relação à referência (i.e., a discrepância entre a CDF da previsão e a CDF da referência) e o segundo valor representa o CRPS calculado da climatologia em relação à referência. Os dois CRPSs são calculados porque os resultados são depois apresentados como um *score* na forma do *Continuous Probability Skill Score* (CRPSS), da seguinte forma:
 
-	$$ \text{CRPSS} = 1 - \frac{\text{CRPS_fct}}{\text{CRPS_clim}} $$
+	![f10]
+
 5. Produção das figuras a partir dos cálculos realizados:
 
 <table>
@@ -121,7 +122,7 @@ Para o cálculo do CRPS para o oensMB09, considerando o período de uma estaçã
 
 Figura 5 - Exemplo do CRPSS calculado para dois conjuntos de previsões (XC50 e Tupã). Válido para a pressão reduzida ao nível médio do mar sobre o hemisfério norte (a) e sobre o hemisfério sul (b), para o período entre 2020061500 e 2020083100.
 
-Na Figura 3, CRPSS da pressão reduzida ao nível médio do mar sobre o hemisfério norte, verificado durante o período de 2020061500 a 2020083100, indica que a validade das previsões do experimento Tupã é de aproximadamente 6 dias, enquanto que a validade das previsões do experimento XC50 é de aproximadamente 5 dias. Na Figura 3, a linha sólida preta em $y=0$ indica o limite útil da previsão, no sentido do *score* calculado, i.e., à medida em que o tempo de previsão aumenta (previsões de 24, 48, 72 até 360 horas), o valor do CRPS da previsão e da climatologia tendem a diminuir pois a distância entre as CDFs da previsão e da referência (reanálise do ERA Interim) e da climatologia e da referência, tendem a aumentar. Como o CRPS da previsão é maior do que o CRPS da climatologia, logo a curva representada pelo CRPSS tende a ser negativa (no sentido de diminuição dos valores), pois a razão $\frac{\text{CRPS_fct}}{\text{CRPS_clim}}$ tende a aumentar e se torna maior do que a unidade.
+Na Figura 3, CRPSS da pressão reduzida ao nível médio do mar sobre o hemisfério norte, verificado durante o período de 2020061500 a 2020083100, indica que a validade das previsões do experimento Tupã é de aproximadamente 6 dias, enquanto que a validade das previsões do experimento XC50 é de aproximadamente 5 dias. Na Figura 3, a linha sólida preta em ![f11] indica o limite útil da previsão, no sentido do *score* calculado, i.e., à medida em que o tempo de previsão aumenta (previsões de 24, 48, 72 até 360 horas), o valor do CRPS da previsão e da climatologia tendem a diminuir pois a distância entre as CDFs da previsão e da referência (reanálise do ERA Interim) e da climatologia e da referência, tendem a aumentar. Como o CRPS da previsão é maior do que o CRPS da climatologia, logo a curva representada pelo CRPSS tende a ser negativa (no sentido de diminuição dos valores), pois a razão ![f12] tende a aumentar e se torna maior do que a unidade.
 
 ### Rank Histogram (RH)
 
@@ -131,7 +132,7 @@ O cálculo do RH para o oensMB09, segue os mesmos procedimentos apresentados par
 
 Para a construção do RH, faz-se a suposição de que a observação (i.e., a referência) é estatisticamente indistinguível dos membros do conjunto de previsões numéricas. Levando-se em consideração esta suposição, os valores das previsões dos membros do conjunto são ordenados para formar as categorias, e então, os valores da referência são testadas em cada categoria. Como são consideradas previsões e observações colhidas ao longo de um período, então, idealmente, a probabilidade de que as observações possam estar em qualquer uma das categorias, é equiprovável. Com isso, para cada observação testada dentro de cada categoria, atribui-se o valor 0 ou 1, para o caso de a referência estar de dentro ou foram da categoria definida de acordo com as previsões numéricas do conjunto. 
 
-Cada intervalo do RH representa uma categoria (de tamanho $n+1$) em que cada membro do conjunto (de tamanho $n$) é testado contra a referência. Nesse sentido, os membros são antes ordenados de forma crescente dentro da categoria, de forma que o número de intervalos corresponde ao tamanho do conjunto de previsões numéricas mais um ($n+1$). Se um conjunto de previsões numéricas é acurado e preciso, então uma referência é indistinguível dos membros do conjunto e tem a mesma probabilidade de estar em qualquer categoria (equiprovável). Dessa forma, calcular o RH implica em contar quantas vezes uma referência está dentro de cada intervalo do histograma. No final cálculo, uma com $n+1$ colunas (16 colunas, para o caso do oensMB09 com 15 membros) será escrita e, para cada coluna, haverá 11.520 valores com os quais será calculada a frequência relativa. O que é plotado no RH, são as frequências relativas em cada coluna.
+Cada intervalo do RH representa uma categoria (de tamanho ![f13]) em que cada membro do conjunto (de tamanho ![f14]) é testado contra a referência. Nesse sentido, os membros são antes ordenados de forma crescente dentro da categoria, de forma que o número de intervalos corresponde ao tamanho do conjunto de previsões numéricas mais um (![f13]). Se um conjunto de previsões numéricas é acurado e preciso, então uma referência é indistinguível dos membros do conjunto e tem a mesma probabilidade de estar em qualquer categoria (equiprovável). Dessa forma, calcular o RH implica em contar quantas vezes uma referência está dentro de cada intervalo do histograma. No final cálculo, uma com ![f13] colunas (16 colunas, para o caso do oensMB09 com 15 membros) será escrita e, para cada coluna, haverá 11.520 valores com os quais será calculada a frequência relativa. O que é plotado no RH, são as frequências relativas em cada coluna.
 
 <table>
   <tr>
@@ -167,7 +168,7 @@ Figura 7 - Histogramas de Talagrand das previsões de 24 horas da Temperatura do
 
 Dentre as ferramentas de verificação disponíveis no pacote do CRPS do oensMB09, encontram-se (vide rotina [VFPROB_pub.f](https://github.com/GAM-DIMNT-CPTEC/oensMB09-AVAL/blob/CRPS/source/VFPROB_pub.f)):
 
-1. *Reliability (diagram)*  para $n+1$ probabilidades ($n$ membros);
+1. *Reliability (diagram)*  para ![f13] probabilidades (![f14] membros);
 2. *Ranked probability score* e *skill scores*;
 3. *Brier score* e *Brier skill score*;
 4. *Hit rate* e *false alarm rate*;
@@ -237,12 +238,15 @@ Figura 9 - Exemplos da comparação entre o RMSE da média do conjunto e o espal
 
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\text{Skill Score} = \frac{\text{Score_fct} - \text{Score_ref}}{\text{Score_perf} - \text{Score_ref}}
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=CRPS = \frac{1}{M} \sum_{i=1}^{M} \int_{-\infty}^{+\infty}{\big[P_{i}(x) - H(x-x^{o}_{i})\big]^{2}dx}
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=P
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=P
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=i
+[f5]: http://chart.apis.google.com/chart?cht=tx&chl=H
+[f6]: http://chart.apis.google.com/chart?cht=tx&chl=x^{o}_{i}
+[f7]: http://chart.apis.google.com/chart?cht=tx&chl=M
+[f8]: http://chart.apis.google.com/chart?cht=tx&chl=P_{i}(x) = H\big(x-x^{f}_{j}\big)
+[f9]: http://chart.apis.google.com/chart?cht=tx&chl=MAE = \frac{1}{M} \sum_{i=1}^{M}{(x-x^{o}_{i})}
+[f10]: http://chart.apis.google.com/chart?cht=tx&chl=\text{CRPSS} = 1 - \frac{\text{CRPS_fct}}{\text{CRPS_clim}}
+[f11]: http://chart.apis.google.com/chart?cht=tx&chl=y=0
+[f12]: http://chart.apis.google.com/chart?cht=tx&chl=\frac{\text{CRPS_fct}}{\text{CRPS_clim}}
+[f13]: http://chart.apis.google.com/chart?cht=tx&chl=n+1
+[f14]: http://chart.apis.google.com/chart?cht=tx&chl=n
