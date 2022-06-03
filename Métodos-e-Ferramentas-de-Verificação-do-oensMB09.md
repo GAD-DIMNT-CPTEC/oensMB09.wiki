@@ -3,7 +3,7 @@
 Previsões numéricas possuem atributos importantes que devem ser verificados para que a sua acurácia e precisão possam ser medidos ou mensurados. Dentre estes atributos há aqueles que estão relacionados com o aspecto determinístico das previsões e outros que estão relacionados com o aspecto probabilístico de um conjunto de previsões. Segundo Hudson (2017)[^1], a verificação das previsões numéricas podem ter diferentes motivações (e.g., aplicações operacionais e desenvolvimentos) e as previsões numéricas por conjunto devem ser avaliadas de forma que sejam considerados os seguintes atributos quanto à sua qualidade e valor: 
 
 * **Acurácia** (*accuracy*): a acurácia é a correspondência ou nível de concordância/aderência entre as previsões e as observações (i.e., referência);
-* **Habilidade** (*skill*): a habilidade é uma quantidade que nos permite afirmar que uma previsão numérica pode ser mais habilidosa ("ter mais skill") do que uma referência (e.g., persistência, climatologia). Para esse tipo de verificação, pode-se calcular um *score*, e.g., $\text{Skill Score} = \frac{\text{Score_fct} - \text{Score_ref}}{\text{Score_perf} - \text{Score_ref}}$;
+* **Habilidade** (*skill*): a habilidade é uma quantidade que nos permite afirmar que uma previsão numérica pode ser mais habilidosa ("ter mais skill") do que uma referência (e.g., persistência, climatologia). Para esse tipo de verificação, pode-se calcular um *score*, e.g., ![f1]; 
 * **Confiabilidade** (*reliability*): pode-se confiar na chance de chuva calculada (e.g., 80%, i.e., probabilidade = 0,8)? A confiabilidade é um atributo relacionado com estimativas dicotômicas (e.g., determinação de eventos de chuva/não-chuva) das previsões numéricas e que pode ser melhorado por meio de calibração;
 * **Discriminação e resolução** (*discrimination and resolution*): a resolução é um atributo que está relacionado com a sensibilidade com a qual um resultado da previsão muda (e.g., devido à uma condição inicial diferente) quando a previsão numérica muda (e.g., considerando um conjunto de previsões numéricas, a chance de precipitação sobre uma área é de 80%; mas se estas previsões numéricas mudarem, qual é o impacto na chance de precipitação?). Por outro lado, a discriminação trata da verificação individual dos membros dentro do mesmo contexto: considerando um conjunto de previsões numéricas, a chance de precipitação sobre uma área é de 80%, mas se uma destas previsões numéricas muda, qual é o impacto na chance de precipitação devido à esta previsão numérica?). Estes dois atributos indicam o uso potencial das previsões e não podem ser melhorados por calibração. De outra forma, pode-se entender a discriminação como sendo o discernimento entre as médias dos eventos observados e não observados (i.e., a previsão de chuva que não foi observada), considerando-se desvios-padrão semelhantes. Se estas médias forem muito próximas, então este pode ser um indicativo de que o conjunto de previsões tem a mesma capacidade de prever eventos observados e não observados.
 * **Nitidez** (*sharpness*): é a tendência para a previsão de valores extremos (valores de probabilidades próximos a 0 ou 1, ou chances próximas a 0 ou 100%), ao invés da previsão de valores ao redor da média (a previsão de valores climatológicos, não possui *sharpness*). Previsões "nítidas" são úteis, mas quando não são confiáveis, implicam em confiança não realística.
@@ -63,11 +63,11 @@ Figura 3 - Duas PDFs.
 
 O CRPS é a medida da discrepância quadrática (uma distância) entre duas CDFs (resolução de um conjunto de previsões numéricas). Para o caso de um conjunto de previsões, o CRPS equivale à Raiz do Erro Quadrático Médio (*Root Mean Square Error* - RMSE) entre a CDF prevista (i.e., do conjunto de previsões) e a CDF de referência (idealmente, das observações), sendo portanto, uma medida de acurácia (ou incerteza) de um conjunto de previsões. Devido ao fato de que o CRPS é calculado em termos das CDFs das distribuições de probabilidades do conjunto de previsões e das observações, a característica determinística das observações e probabilística do conjunto de previsões é abstraído e, nesse sentido, o CRPS é uma generalização do Erro Médio Absoluto (*Mean Absolute Error* - MAE). 
 
-$$ CRPS = \frac{1}{M} \sum_{i=1}^{M} \int_{-\infty}^{+\infty}{\big[P_{i}(x) - H(x-x^{o}_{i})\big]^{2}dx} $$
+![f2]
 
 onde,
 
-* $P$ é a CFD predita (i.e., do conjunto de previsões) para $i$-ésimo membro;
+* ![f3] é a CFD predita (i.e., do conjunto de previsões) para $i$-ésimo membro;
 * $H$ é a função Heaviside (função degrau, i.e., 0 ou 1 em diferentes partes do domínio);
 * $x^{o}_{i}$ é o valor observado relativo ao $i$-ésimo membro.
 * $M$ é o tamanho do conjunto.
@@ -213,8 +213,8 @@ Figura 9 - Exemplos da comparação entre o RMSE da média do conjunto e o espal
 
 * A aplicação dos métodos de verificação de previsões com conjunto está intrinsecamente relacionada com o tamanho dos conjuntos de análises e previsões, o que se traduz e uma grande quantidade de arquivos a serem tratados e armazenados. Para a verificação com o CRPS, considerando uma realização típica do SPCON global para uma data qualquer, tem-se: 15 análises x 60 previsões (15 dias de previsões a cada 6 horas) = 900 arquivos no formato `grib`. Contabilizando os arquivos `idx` e `ctl`, tem-se ao todo 2.700 arquivos a serem manipuladas para apenas uma única data. Se a verificação a ser realizada for para um período de 3 meses, serão tratados 2.700 arquivos x 30 dias x 2 horários (00 e 12Z) x 3 meses = 486.000 arquivos. 
 * A falta de documentação dos programas dificulta o trabalho e nos força a encontrar outras soluções;
-* Falta de treinamento;
-* Falta de conhecimento sobre como os demais centros realizam as suas avaliações.
+* Necessidade de treinamento;
+* Necessidade de compartilhar o conhecimento sobre como os demais centros realizam as suas avaliações.
 
 ## Referências
 
@@ -230,7 +230,19 @@ Figura 9 - Exemplos da comparação entre o RMSE da média do conjunto e o espal
 * https://www.ecmwf.int/sites/default/files/elibrary/2005/15865-verification-ensembles.pdf
 * https://www.cosmo-model.org/content/tasks/pastProjects/versus2/docs/epsDocument_task5.pdf
 
-
 [^1]: Hudson, D.: Ensemble Verification Metrics. ECMWF Annual Seminar, 2017.
 [^2]: Bastarz, C. F. et al.: Sistema de Modelagem por Conjunto Global. Relatório Técnico INPE, 2016. 
 [^3]: Cunningham, C. et al.: Assessing improved CPTEC probabilistic forecasts on medium-range timescale. RMets, 2014.
+
+
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\text{Skill Score} = \frac{\text{Score_fct} - \text{Score_ref}}{\text{Score_perf} - \text{Score_ref}}
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=CRPS = \frac{1}{M} \sum_{i=1}^{M} \int_{-\infty}^{+\infty}{\big[P_{i}(x) - H(x-x^{o}_{i})\big]^{2}dx}
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=P
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=
